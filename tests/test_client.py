@@ -121,7 +121,8 @@ def test_extract_llm_failure_returns_500(mock_agent_cls):
     response = client.post("/extract", json={"raw_text": "garbled input"})
 
     assert response.status_code == 500
-    assert "Extraction failed or schema drift" in response.json()["detail"]
+    detail = response.json()["detail"]
+    assert detail == "the model could not finish the work. Try again"
 
 
 @patch("schema_lab.api.CVExtractionAgent")

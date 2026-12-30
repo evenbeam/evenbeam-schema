@@ -1,6 +1,6 @@
 [project]
 name = "evenbeam-schema"
-version = "1.0.0"
+version = "1.1.0"
 description = "Evenbeam laboratory for structured output reliability and drift detection."
 license = "Apache-2.0"
 requires-python = ">=3.11"
