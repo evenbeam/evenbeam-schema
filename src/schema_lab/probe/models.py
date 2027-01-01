@@ -3,6 +3,7 @@
 from enum import Enum
 from typing import Any
 
+from evenbeam_sdk.limits import Name, Text
 from pydantic import BaseModel, Field
 
 from schema_lab.schemas.dynamic_schema import SchemaFieldSpec
@@ -14,9 +15,9 @@ class ProbeOutcome(str, Enum):
 
 
 class ProbeRequest(BaseModel):
-    schema_fields: list[SchemaFieldSpec] | None = None
-    model: str | None = None
-    inputs: list[str] | None = Field(
+    schema_fields: list[SchemaFieldSpec] | None = Field(default=None, max_length=100)
+    model: Name | None = None
+    inputs: list[Text] | None = Field(
         default=None,
         max_length=20,
         description="Inputs with no extractable data. Default: a built-in set.",

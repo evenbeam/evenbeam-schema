@@ -2,11 +2,12 @@ import os
 import time
 from typing import Any
 
+from evenbeam_sdk.limits import Name, Text
 from evenbeam_sdk.observability.failures import FailureText
 from evenbeam_sdk.observability.instrumentation import instrument_app
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 # Assuming this is your core agent for extraction
 from schema_lab.extraction.agent import CVExtractionAgent
@@ -34,13 +35,13 @@ app.add_middleware(
 
 
 class ExtractionRequest(BaseModel):
-    raw_text: str
+    raw_text: Text
     # Optional -- when omitted, extraction falls back to the built-in
     # CVSchema exactly as before (backward compatible). When provided, the
     # LLM is constrained to this schema instead.
-    schema_fields: list[SchemaFieldSpec] | None = None
+    schema_fields: list[SchemaFieldSpec] | None = Field(default=None, max_length=100)
     # A model name of the gateway; default OLLAMA_DEFAULT_MODEL.
-    model: str | None = None
+    model: Name | None = None
 
 
 @app.get("/health")
