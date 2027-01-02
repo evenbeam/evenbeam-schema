@@ -11,6 +11,7 @@ and untouched by this change (see tests/test_schema.py).
 from enum import Enum
 from typing import Any, Literal
 
+from evenbeam_sdk.limits import Line, Name
 from pydantic import BaseModel, Field, create_model, model_validator
 
 
@@ -35,14 +36,15 @@ _TYPE_MAP: dict[FieldType, Any] = {
 class SchemaFieldSpec(BaseModel):
     """One field in a user-defined extraction schema."""
 
-    name: str = Field(description="Python-safe field name, e.g. 'invoice_total'.")
+    name: Name = Field(description="Python-safe field name, e.g. 'invoice_total'.")
     type: FieldType = Field(default=FieldType.STRING)
-    description: str = Field(
+    description: Line = Field(
         default="", description="Guides the LLM on what to extract for this field."
     )
     required: bool = True
-    enum_values: list[str] | None = Field(
+    enum_values: list[Name] | None = Field(
         default=None,
+        max_length=500,
         description="Allowed values for an ENUM field, e.g. ['BUY', 'SELL', 'HOLD'].",
     )
 

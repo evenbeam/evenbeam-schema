@@ -1,23 +1,21 @@
 [project]
 name = "evenbeam-schema"
-version = "1.0.0"
+version = "1.1.0"
 description = "Evenbeam laboratory for structured output reliability and drift detection."
 license = "Apache-2.0"
 requires-python = ">=3.11"
 authors = [
-  { name = "Muhammet Ali Varlik", email = "iletisim.muhammetalivarlik@gmail.com" }
+  { name = "Muhammet Ali Varlık", email = "iletisim.muhammetalivarlik@gmail.com" }
 ]
 
 dependencies = [
   "pydantic>=2.0",
   "python-dotenv",
   "requests",
-  "mlflow>=2.15,<3",
-  "langchain>=0.3,<0.4",
-  "langchain-core>=0.3,<0.4",
-  "langchain-ollama>=0.3",
+  "mlflow-skinny>=3.19,<4",
+  "langchain-core>=1.2.22,<2",
+  "langchain-ollama>=1,<2",
   "prometheus-client>=0.20.0",
-  "pandas",
   "tqdm",
   "evenbeam-sdk"
 ]

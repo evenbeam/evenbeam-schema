@@ -2,10 +2,12 @@ import os
 import time
 from typing import Any
 
+from evenbeam_sdk.limits import Name, Text
+from evenbeam_sdk.observability.failures import FailureText
 from evenbeam_sdk.observability.instrumentation import instrument_app
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 # Assuming this is your core agent for extraction
 from schema_lab.extraction.agent import CVExtractionAgent
@@ -16,7 +18,7 @@ from schema_lab.schemas.dynamic_schema import SchemaFieldSpec, build_dynamic_sch
 app = FastAPI(
     title="Schema Lab API",
     description="Evenbeam laboratory for structured data extraction and schema validation.",
-    version="1.0.0",
+    version="1.1.0",
 )
 instrument_app(app)
 
@@ -33,13 +35,13 @@ app.add_middleware(
 
 
 class ExtractionRequest(BaseModel):
-    raw_text: str
+    raw_text: Text
     # Optional -- when omitted, extraction falls back to the built-in
     # CVSchema exactly as before (backward compatible). When provided, the
     # LLM is constrained to this schema instead.
-    schema_fields: list[SchemaFieldSpec] | None = None
+    schema_fields: list[SchemaFieldSpec] | None = Field(default=None, max_length=100)
     # A model name of the gateway; default OLLAMA_DEFAULT_MODEL.
-    model: str | None = None
+    model: Name | None = None
 
 
 @app.get("/health")
@@ -89,7 +91,7 @@ def extract_data(request: ExtractionRequest) -> dict[str, Any]:
     # 500 with the reason, not an unhandled exception crashing the request.
     except Exception as e:  # noqa: BLE001
         record_extraction_result(success=False, error_msg=str(e))
-        raise HTTPException(status_code=500, detail=f"Schema extraction failed: {e!s}")
+        raise HTTPException(status_code=500, detail=FailureText.say(e))
 
 
 @app.post(
